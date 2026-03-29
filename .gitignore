@@ -1,0 +1,71 @@
+# ============================================================
+# Android / Gradle
+# ============================================================
+*.iml
+.gradle/
+/local.properties
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+app/build/
+
+# Android Studio / IntelliJ IDEA
+/.idea/caches/
+/.idea/libraries/
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.idea/
+
+# Kotlin incremental compilation
+/.kotlin/
+
+# macOS
+.DS_Store
+
+# ============================================================
+# Claude AI — session state, task files, briefs
+# ============================================================
+# Claude session workspace (context-mode plugin sandbox)
+.claude/
+
+# Top-level claude/ directory (Stitch cache, configs, data, scripts)
+claude/
+
+# Session handoff briefs (contain session-specific context)
+tasks/briefs/
+
+# Active/done/backlog task files (local workflow state, not source)
+tasks/active/
+tasks/done/
+tasks/backlog/
+tasks/decisions/
+
+# AGENT.md may contain internal workflow instructions
+AGENT.md
+
+# ============================================================
+# Sensitive / credentials
+# ============================================================
+# Server config and auth tokens
+*.properties
+!gradle.properties
+!gradle/wrapper/gradle-wrapper.properties
+
+# Stitch / design cache (may contain API keys or private design data)
+.stitch-cache/
+
+# Any .env files
+.env
+.env.*
+
+# Key/signing files
+*.jks
+*.keystore
+*.p12
+*.pfx
+release.properties
+keystore.properties
+signing.properties
