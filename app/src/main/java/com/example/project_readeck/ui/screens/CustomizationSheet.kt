@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -105,14 +106,18 @@ fun CustomizationSheet(
                 }
             }
 
-            // Theme — 3-card grid
+            // Theme — 2×2 grid
             Column {
                 SectionLabel("Theme")
                 Spacer(Modifier.height(10.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    ThemeCard("Light", prefs.theme == "light", bgColor = Color(0xFFFFFFFF), textColor = Color(0xFF1E293B), Modifier.weight(1f)) { viewModel.setTheme("light") }
+                    ThemeCard("Light",  prefs.theme == "light",  bgColor = Color(0xFFFFFFFF), textColor = Color(0xFF1E293B), Modifier.weight(1f)) { viewModel.setTheme("light") }
                     ThemeCard("Sepia",  prefs.theme == "sepia",  bgColor = Color(0xFFFBF0D9), textColor = Color(0xFF3D2B1F), Modifier.weight(1f)) { viewModel.setTheme("sepia") }
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     ThemeCard("Dark",   prefs.theme == "dark",   bgColor = Color(0xFF0F172A), textColor = Color(0xFFE2E8F0), Modifier.weight(1f)) { viewModel.setTheme("dark") }
+                    ThemeCard("System", prefs.theme == "system", bgColor = Color(0xFF1E293B), textColor = Color(0xFFFFFFFF), Modifier.weight(1f), isSystem = true) { viewModel.setTheme("system") }
                 }
             }
 
@@ -175,6 +180,7 @@ private fun ThemeCard(
     bgColor: Color,
     textColor: Color,
     modifier: Modifier,
+    isSystem: Boolean = false,
     onClick: () -> Unit
 ) {
     Column(
@@ -194,19 +200,41 @@ private fun ThemeCard(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Mini page preview
+        // Mini page preview — split half/half for System, solid for others
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(bgColor)
-                .padding(8.dp)
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(textColor.copy(alpha = 0.3f)))
-                Box(Modifier.fillMaxWidth(0.7f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(textColor.copy(alpha = 0.2f)))
-                Box(Modifier.fillMaxWidth(0.85f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(textColor.copy(alpha = 0.15f)))
+            if (isSystem) {
+                Row(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f).fillMaxSize().background(Color(0xFFFFFFFF)))
+                    Box(Modifier.weight(1f).fillMaxSize().background(Color(0xFF0F172A)))
+                }
+                Row(
+                    Modifier.matchParentSize().padding(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFF1E293B).copy(alpha = 0.3f)))
+                        Box(Modifier.fillMaxWidth(0.7f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFF1E293B).copy(alpha = 0.2f)))
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFE2E8F0).copy(alpha = 0.3f)))
+                        Box(Modifier.fillMaxWidth(0.7f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFE2E8F0).copy(alpha = 0.2f)))
+                    }
+                }
+            } else {
+                Box(
+                    Modifier.matchParentSize().background(bgColor).padding(8.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(textColor.copy(alpha = 0.3f)))
+                        Box(Modifier.fillMaxWidth(0.7f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(textColor.copy(alpha = 0.2f)))
+                        Box(Modifier.fillMaxWidth(0.85f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(textColor.copy(alpha = 0.15f)))
+                    }
+                }
             }
         }
         Text(

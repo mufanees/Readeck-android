@@ -464,6 +464,13 @@ fun ReaderScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val prefs by viewModel.readingPrefs.collectAsStateWithLifecycle()
+    val resolvedReaderTheme = if (prefs.theme == "system") {
+        val nightMode = androidx.compose.ui.platform.LocalConfiguration.current.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK
+        if (nightMode == android.content.res.Configuration.UI_MODE_NIGHT_YES) "dark" else "light"
+    } else {
+        prefs.theme
+    }
     val progress by viewModel.progress.collectAsStateWithLifecycle()
     val annotations by viewModel.annotations.collectAsStateWithLifecycle()
     val highlightError by viewModel.highlightError.collectAsStateWithLifecycle()
@@ -511,6 +518,7 @@ fun ReaderScreen(
     val readerScope = rememberCoroutineScope()
     val handleBack = {
         readerScope.launch {
+            viewModel.markAsReadOnClose()
             val wasHidden = isScrollingDown
             // Reset scroll state so no pending LaunchedEffect can re-hide the bar
             viewModel.onScrollDirectionChanged(false)
@@ -615,7 +623,7 @@ fun ReaderScreen(
                         fontSize = prefs.fontSize,
                         lineHeight = prefs.lineHeight,
                         fontFamily = prefs.fontFamily,
-                        theme = prefs.theme,
+                        theme = resolvedReaderTheme,
                         annotations = annotations,
                         onProgressChanged = { viewModel.updateProgress(it) },
                         onScrollDirectionChanged = { viewModel.onScrollDirectionChanged(it) },

@@ -151,6 +151,15 @@ class ReaderViewModel @Inject constructor(
         }
     }
 
+    fun markAsReadOnClose() {
+        if (_isRead.value) return
+        val id = (uiState.value as? ReaderUiState.Success)?.bookmark?.id ?: return
+        _isRead.value = true
+        viewModelScope.launch {
+            runCatching { repository.markAsRead(id) }
+        }
+    }
+
     fun highlightCreatedHandled() { _highlightCreated.value = false }
     fun highlightErrorHandled() { _highlightError.value = null }
     fun archiveDoneHandled() { _archiveDone.value = false }

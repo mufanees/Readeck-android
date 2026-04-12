@@ -40,11 +40,11 @@ interface ReadeckApi {
     suspend fun createAnnotation(@Path("id") id: String, @Body request: AnnotationRequest): Annotation
 
     @DELETE("api/bookmarks/{id}/annotations/{annotationId}")
-    suspend fun deleteAnnotation(@Path("id") id: String, @Path("annotationId") annotationId: String)
+    suspend fun deleteAnnotation(@Path("id") id: String, @Path("annotationId") annotationId: String): Response<Unit>
 
     @GET("api/bookmarks/{id}/share/link")
     suspend fun getShareLink(@Path("id") id: String): BookmarkShareLink
 
     @DELETE("api/bookmarks/{id}")
-    suspend fun deleteBookmark(@Path("id") id: String)
+    suspend fun deleteBookmark(@Path("id") id: String): Response<Unit>
 }
